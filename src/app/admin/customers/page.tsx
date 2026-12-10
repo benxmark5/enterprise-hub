@@ -52,13 +52,9 @@ export default function CustomersPage() {
       setLoading(true);
       setError(null);
 
-      const [customersRes, tiersRes] = await Promise.all([
-        supabase
-          .from('admin_customer_profile')
-          .select('*'),
-        supabase
-          .from('admin_customer_tier_summary')
-          .select('*'),
+            const [customersRes, tiersRes] = await Promise.all([
+        supabase.rpc('get_admin_customers'),
+        supabase.from('admin_customer_tier_summary').select('*'), 
       ]);
 
       if (customersRes.error) throw customersRes.error;
