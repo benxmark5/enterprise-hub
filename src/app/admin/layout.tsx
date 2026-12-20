@@ -15,6 +15,10 @@ import {
   DollarSign,
   History,
   Settings,
+  BrainCircuit,
+  Radio,
+  Settings2,
+  Crosshair,
   Menu,
   X,
   Loader2,
@@ -23,7 +27,7 @@ import {
   LogOut,
   Coins,
   Send,
-  Building2,
+  Building2, UploadCloud
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase/client';
 
@@ -74,6 +78,20 @@ const adminNav: NavGroup[] = [
       { label: 'Ticketing', href: '/ticketing', icon: Ticket },
       { label: 'Aviator', href: '/aviator', icon: Zap },
       { label: 'Crash Game', href: '/crash-game', icon: Gamepad2 },
+    ],
+  },
+  {
+    label: 'GlobalHub Intelligence',
+    items: [
+      { label: 'The Analyst', href: '/admin/intelligence', icon: BrainCircuit },
+      { label: 'Sentinel Control', href: '/admin/intelligence/sentinel', icon: Crosshair },
+      { label: 'Data Feeder', href: '/admin/intelligence/feeder', icon: UploadCloud },
+      { label: 'Match Analysis', href: '/admin/intelligence/analysis', icon: BrainCircuit },
+      { label: 'Prediction Centre', href: '/admin/intelligence/predictions', icon: Target },
+      { label: 'Football Analytics', href: '/admin/intelligence/analytics', icon: BarChart3 },
+      { label: 'Live Tracker', href: '/admin/intelligence/live', icon: Radio },
+      { label: 'Historical Vault', href: '/admin/intelligence/history', icon: History },
+      { label: 'AI Configuration', href: '/admin/intelligence/config', icon: Settings2 },
     ],
   },
   {
@@ -309,3 +327,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     </div>
   );
 }
+
+
+
+
+
